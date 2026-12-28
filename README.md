@@ -1,2 +1,2 @@
 # Carretera iOS
-Build IPA with GitHub Actions.
+Proyecto SwiftUI y SceneKit. GitHub Actions compila un IPA sin firmar.

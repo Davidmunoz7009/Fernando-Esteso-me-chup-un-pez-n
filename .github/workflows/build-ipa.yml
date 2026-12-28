@@ -1,0 +1,29 @@
+name: Build Carretera IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project
+        run: |
+          tar -xzf Carretera.tar.gz
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen
+      - name: Build unsigned app
+        run: xcodebuild -project Carretera.xcodeproj -target Carretera -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -r build/Release-iphoneos/Carretera.app Payload/
+          zip -r Carretera.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Carretera-ipa
+          path: Carretera.ipa
+          retention-days: 7
